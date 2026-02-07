@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mu 💙</title>
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --accent-blue: #38bdf8;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --text-light: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(213,77%,14%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(202,80%,10%,1) 0, transparent 50%);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-box {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px var(--accent-blue));
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.3); }
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #60a5fa;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+        }
+
+        .countdown {
+            margin-top: 2.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-box" id="daily-icon">💙</div>
+        <h1 id="daily-title">Loading...</h1>
+        <p id="daily-msg">Checking the date for Mu...</p>
+        <div class="countdown">Next surprise in <span id="hours-left">--</span>h</div>
+    </div>
+
+    <script>
+        const surprises = {
+            7: { t: "Rose Day", m: "Distance is just a test to see how far love can travel. Here is a <span class='highlight'>Blue Rose</span> for you, Mu. 🌹", i: "💙" },
+            8: { t: "Propose Day", m: "I'd choose you in every lifetime. Will you keep being mine? 💍", i: "✨" },
+            9: { t: "Chocolate Day", m: "You are the sweetest part of my life. Sending virtual blue-wrapped treats! 🍫", i: "🍬" },
+            10: { t: "Teddy Day", m: "I'm sending a digital hug that never ends. Stay close to my heart. 🫂", i: "☁️" },
+            11: { t: "Promise Day", m: "I promise to bridge every mile between us, today and always. 🤝", i: "⚓" },
+            12: { t: "Hug Day", m: "Close your eyes. Feel the blue-sky hug I'm sending your way. 🤗", i: "🌌" },
+            13: { t: "Kiss Day", m: "A thousand kisses sent across the miles. Can't wait for the real ones. 💋", i: "💎" },
+            14: { t: "Valentine's Day", m: "You are my world, Mu. Happy Valentine's Day from your Srii. 🌍💙", i: "👑" }
+        };
+
+        function updateSurprise() {
+            const now = new Date();
+            const date = now.getDate();
+            const month = now.getMonth(); // February is 1
+            const hours = now.getHours();
+
+            // Display "Hours Left" until next surprise
+            document.getElementById('hours-left').innerText = 24 - hours;
+
+            if (month === 1 && surprises[date]) {
+                document.getElementById('daily-icon').innerHTML = surprises[date].i;
+                document.getElementById('daily-title').innerText = surprises[date].t;
+                document.getElementById('daily-msg').innerHTML = surprises[date].m;
+            } else {
+                document.getElementById('daily-title').innerText = "Hey Mu";
+                document.getElementById('daily-msg').innerText = "The surprises start on February 7th. See you then! 💙";
+            }
+        }
+
+        updateSurprise();
+    </script>
+</body>
+</html>
